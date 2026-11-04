@@ -1,8 +1,8 @@
 {
   "name": "cortico-world-overcooked2",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "type": "module",
-  "description": "Cortico World for Overcooked! 2 local co-op: the bot joins as a second local player through a BepInEx plugin and plays next to the operator. 此乃直播测试验证之后的world，和其他 Persona / 非直播场景的兼容性有待测试。",
+  "description": "Cortico World for Overcooked! 2 local co-op: the bot joins as the second local player through a BepInEx plugin and cooks next to you.",
   "author": "Phantivia",
   "license": "MIT",
   "repository": {
@@ -10,6 +10,9 @@
     "url": "git+https://github.com/Phantivia/cortico-world-overcooked2.git"
   },
   "homepage": "https://github.com/Phantivia/cortico-world-overcooked2#readme",
+  "bugs": {
+    "url": "https://github.com/Phantivia/cortico-world-overcooked2/issues"
+  },
   "keywords": [
     "cortico-world",
     "cortico"
@@ -22,12 +25,29 @@
     "kind": "world",
     "api": 6,
     "displayName": "胡闹厨房 2",
+    "locales": {
+      "zh": {
+        "displayName": "胡闹厨房 2",
+        "description": "让 Coo 作为第二个本地玩家加入《Overcooked! 2》,控制自己的厨师和你一起做菜。你负责选关和菜单,Coo 和你分工切菜、煮饭、洗盘子、上菜。\n\n**功能**\n- Coo 一次排好一串动作(拿、放、切、洗、上菜、扔、灭火),厨师在后台照着做，做完或卡住时回报\n- Coo 可以盯着锅、订单等条件，成立时自动排上动作\n- 订单、两个厨师、各站点的厨房现状随每次唤醒推给 Coo,定时附带地图的完整版\n- 着火、锅快糊、订单快超时、回合开始结束等事件唤醒 Coo;战役关开场黑板附截图\n- 游戏在主菜单时自动加入为 2 号玩家\n\n**安装后还需要**\n1. 在 Steam 安装游戏\n2. 在游戏目录装 x86 版 BepInEx 5\n3. 用 .NET SDK 编译仓里 `plugin/` 的插件，放进 `BepInEx/plugins/`\n4. 详细步骤见 [README](https://github.com/Phantivia/cortico-world-overcooked2#安装前准备)\n\n只在 Windows 版 Steam 游戏上验证过。CortiV 直播验证过的参考实现，别的 Persona 与非直播场景的兼容性没有测试过。"
+      },
+      "en": {
+        "displayName": "Overcooked! 2",
+        "description": "Coo joins Overcooked! 2 as the second local player and cooks next to you with its own chef. You handle level select and menus; Coo splits the chopping, cooking, washing and serving with you.\n\n**Features**\n- Coo queues a chain of actions (take, put, chop, wash, serve, throw, extinguish) that the chef carries out in the background, and hears when it finishes or gets stuck\n- Coo can watch pots, orders and other conditions and have actions queued the moment they hold\n- The kitchen state (orders, both chefs, every station) rides along with each wake-up, with a full map at intervals\n- Fire, pots about to burn, expiring orders and round start and end wake Coo; a campaign level's opening chalkboard comes with a screenshot\n- Coo joins as player 2 automatically on the main menu\n\n**Needed after install**\n1. Install the game on Steam\n2. Install the x86 build of BepInEx 5 in the game directory\n3. Build the plugin in the repo's `plugin/` with the .NET SDK and put it in `BepInEx/plugins/`\n4. Full steps in the [README](https://github.com/Phantivia/cortico-world-overcooked2#before-you-install)\n\nVerified only with the Windows Steam build. A reference implementation verified on CortiV live streams; compatibility with other Personas and non-streaming setups has not been tested."
+      }
+    },
+    "icon": "assets/icon.png",
+    "tags": [
+      "game",
+      "external-setup",
+      "high-cost"
+    ],
     "describe": "describe.json"
   },
   "files": [
     "src",
     "plugin/*.cs",
     "plugin/*.csproj",
+    "assets",
     "docs",
     "README.md",
     "CHANGELOG.md",

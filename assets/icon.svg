@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7a3a12"/>
+      <stop offset="1" stop-color="#341405"/>
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+  </defs>
+
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+
+  <!-- flames under the pan -->
+  <g>
+    <path d="M 148 452 C 118 440 116 410 138 386 C 136 402 146 410 152 404 C 150 386 160 366 178 356 C 172 380 196 396 190 424 C 186 442 168 456 148 452 Z" fill="#ff8a3d"/>
+    <path d="M 154 446 C 140 438 140 420 152 410 C 154 420 162 422 166 416 C 172 428 172 444 154 446 Z" fill="#ffd166"/>
+    <path d="M 230 462 C 198 448 196 414 220 388 C 218 406 230 414 236 406 C 234 386 246 362 266 350 C 258 378 284 396 276 428 C 272 448 252 466 230 462 Z" fill="#ff8a3d"/>
+    <path d="M 236 456 C 220 448 220 428 234 416 C 236 428 246 430 250 422 C 258 436 256 454 236 456 Z" fill="#ffd166"/>
+    <path d="M 312 452 C 282 440 280 410 302 386 C 300 402 310 410 316 404 C 314 386 324 366 342 356 C 336 380 360 396 354 424 C 350 442 332 456 312 452 Z" fill="#ff8a3d"/>
+    <path d="M 318 446 C 304 438 304 420 316 410 C 318 420 326 422 330 416 C 336 428 336 444 318 446 Z" fill="#ffd166"/>
+  </g>
+
+  <!-- frying pan -->
+  <g transform="rotate(-18 226 236)">
+    <path d="M 350 218 L 420 210 L 420 262 L 350 254 Z" fill="#ffffff"/>
+    <rect x="410" y="204" width="86" height="64" rx="32" fill="#ffd166"/>
+    <circle cx="226" cy="236" r="146" fill="#ffffff" fill-opacity="0.22" filter="url(#glow)"/>
+    <circle cx="226" cy="236" r="146" fill="#ffffff"/>
+    <circle cx="226" cy="236" r="118" fill="#2a1408"/>
+  </g>
+
+  <!-- Coo's eyes in the pan -->
+  <g>
+    <circle cx="176" cy="246" r="44" fill="#22e3ee"/>
+    <circle cx="176" cy="246" r="27" fill="#111322"/>
+    <circle cx="186" cy="236" r="9" fill="#ffffff"/>
+    <circle cx="276" cy="246" r="44" fill="#22e3ee"/>
+    <circle cx="276" cy="246" r="27" fill="#111322"/>
+    <circle cx="286" cy="236" r="9" fill="#ffffff"/>
+  </g>
+</svg>
