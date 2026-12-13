@@ -24,7 +24,8 @@ namespace CorticoOvercooked2
         private static readonly AccessTools.FieldRef<ServerCookingStation, bool> IsCooking = AccessTools.FieldRefAccess<ServerCookingStation, bool>("m_isCooking");
         private static readonly AccessTools.FieldRef<ServerWashingStation, int> SinkPlates = AccessTools.FieldRefAccess<ServerWashingStation, int>("m_plateCount");
         private static readonly AccessTools.FieldRef<ServerWashingStation, float> SinkTimer = AccessTools.FieldRefAccess<ServerWashingStation, float>("m_cleaningTimer");
-        private static readonly AccessTools.FieldRef<ServerWashingStation, GameObject> SinkWasher = AccessTools.FieldRefAccess<ServerWashingStation, GameObject>("m_interactor");
+        private static readonly AccessTools.FieldRef<ServerWashingStation, ServerInteractable> SinkInteraction = AccessTools.FieldRefAccess<ServerWashingStation, ServerInteractable>("m_interactable");
+        private static readonly AccessTools.FieldRef<ServerInteractable, List<GameObject>> Interacters = AccessTools.FieldRefAccess<ServerInteractable, List<GameObject>>("m_interacters");
         private static readonly AccessTools.FieldRef<ServerCookingHandler, CookingStateMessage> CookData = AccessTools.FieldRefAccess<ServerCookingHandler, CookingStateMessage>("m_ServerData");
         private static readonly AccessTools.FieldRef<ServerOrderControllerBase, List<ServerOrderData>> ActiveOrders = AccessTools.FieldRefAccess<ServerOrderControllerBase, List<ServerOrderData>>("m_activeOrders");
         private static readonly AccessTools.FieldRef<IngredientPropertiesComponent, IngredientOrderNode> IngredientNode = AccessTools.FieldRefAccess<IngredientPropertiesComponent, IngredientOrderNode>("m_ingredientOrderNode");
@@ -56,8 +57,26 @@ namespace CorticoOvercooked2
         public ServerKitchenFlowControllerBase Flow { get; private set; }
         public List<StationInfo> Stations => _stations;
 
-        /// <summary>Washers by sink and choppers by board, kept by the interaction hooks.</summary>
+        /// <summary>Choppers by board, kept by the interaction hooks.</summary>
         public static readonly Dictionary<int, int> Users = new Dictionary<int, int>();
+
+        // m_interactor retains the last chef after release. Washing advances only while
+        // there are plates and the sink has live interactors, possibly more than one.
+        internal static bool IsWashing(ServerWashingStation sink, GameObject chef)
+        {
+            if (sink == null || SinkPlates(sink) <= 0) return false;
+            var interaction = SinkInteraction(sink);
+            return interaction != null && Interacters(interaction).Contains(chef);
+        }
+
+        private int? WorkingAt(GameObject chef)
+        {
+            foreach (var s in _stations)
+                if (s.Kind == "sink" && s.Go != null && IsWashing(s.Go.GetComponent<ServerWashingStation>(), chef))
+                    return s.Go.GetInstanceID();
+            foreach (var pair in Users) if (pair.Value == chef.GetInstanceID()) return pair.Key;
+            return null;
+        }
 
         public GameObject Find(int id)
         {
@@ -491,7 +510,8 @@ namespace CorticoOvercooked2
                     .Raw("cell", Pair(Cell(c.transform.position))).Raw("pos", "[" + Json.Num(pos[0]) + "," + Json.Num(pos[1]) + "]")
                     .Raw("facing", "[" + Json.Num(c.transform.forward.x) + "," + Json.Num(c.transform.forward.z) + "]")
                     .Raw("held", Item(h));
-                foreach (var pair in Users) if (pair.Value == c.gameObject.GetInstanceID()) co.Int("using", pair.Key);
+                var station = WorkingAt(c.gameObject);
+                if (station.HasValue) co.Int("using", station.Value);
                 if (c.IsDashing()) co.Bool("dashing", true);
                 if (c.m_bRespawning) co.Num("respawnIn", 1);
                 chefs.Add(co.ToString());
@@ -529,9 +549,6 @@ namespace CorticoOvercooked2
                     so.Int("plates", SinkPlates(sink));
                     var time = s.Go.GetComponent<WashingStation>().m_cleanPlateTime;
                     if (SinkPlates(sink) > 0 && time > 0) so.Num("progress", Mathf.Clamp01(SinkTimer(sink) / time));
-                    var washer = SinkWasher(sink);
-                    if (washer != null) Users[s.Go.GetInstanceID()] = washer.GetInstanceID();
-                    else Users.Remove(s.Go.GetInstanceID());
                 }
                 stations.Add(so.ToString());
             }
