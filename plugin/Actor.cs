@@ -597,7 +597,9 @@ namespace CorticoOvercooked2
                     int left = Plates(sink);
                     if (left <= target) { o.Extra.Int("washed", startPlates - left).Int("left", left); yield break; }
                 }
-                bool working = Kitchen.Users.TryGetValue(stationId, out var user) && user == chef.gameObject.GetInstanceID();
+                bool working = what == "wash"
+                    ? Kitchen.IsWashing(sink, chef.gameObject)
+                    : Kitchen.Users.TryGetValue(stationId, out var user) && user == chef.gameObject.GetInstanceID();
                 if (!working)
                 {
                     if (idleSince < 0) idleSince = Time.realtimeSinceStartup;
